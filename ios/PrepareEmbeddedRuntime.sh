@@ -47,7 +47,15 @@ download_verified() {
   mv "${temporary}" "${destination}"
 }
 
-download_verified "${SERVER_URL}" "${SERVER_JAR}" "${SERVER_SHA256}"
+# The pinned jar was published by an account that no longer exists. Without it
+# there is no embedded runtime to build, and the pod still compiles: the bridge
+# loads the framework at run time and reports it missing. Building without the
+# runtime beats failing the whole iOS build over a download nobody can fix.
+if ! download_verified "${SERVER_URL}" "${SERVER_JAR}" "${SERVER_SHA256}"; then
+  echo "warning: the embedded extension runtime is not downloadable, building without it" >&2
+  rm -rf "${FRAMEWORKS_DIR}/OpenJDKRuntime.xcframework" "${RUNTIME_DIR}"
+  exit 0
+fi
 download_verified "${OPENJDK_URL}" "${OPENJDK_ZIP}" "${OPENJDK_SHA256}"
 download_verified "${JAVA_BUNDLE_URL}" "${JAVA_BUNDLE_ZIP}" "${JAVA_BUNDLE_SHA256}"
 

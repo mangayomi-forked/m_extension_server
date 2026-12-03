@@ -18,7 +18,10 @@ desktop platforms launch a caller-supplied Java executable.
   s.platform = :ios, '13.0'
 
   s.prepare_command = 'sh PrepareEmbeddedRuntime.sh'
-  s.vendored_frameworks = 'Frameworks/OpenJDKRuntime.xcframework'
+  # Only present when the runtime could be downloaded at prepare time.
+  if Dir.exist?(File.join(__dir__, 'Frameworks', 'OpenJDKRuntime.xcframework'))
+    s.vendored_frameworks = 'Frameworks/OpenJDKRuntime.xcframework'
+  end
   s.resource_bundles = {
     'm_extension_server_runtime' => ['Runtime/**/*'],
     'm_extension_server_privacy' => ['Resources/PrivacyInfo.xcprivacy'],

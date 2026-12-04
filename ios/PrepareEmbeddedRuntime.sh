@@ -51,7 +51,8 @@ download_verified() {
 # there is no embedded runtime to build, and the pod still compiles: the bridge
 # loads the framework at run time and reports it missing. Building without the
 # runtime beats failing the whole iOS build over a download nobody can fix.
-if ! download_verified "${SERVER_URL}" "${SERVER_JAR}" "${SERVER_SHA256}"; then
+# download_verified ends in exit 1, so it runs in a subshell for this test to fail.
+if ! ( download_verified "${SERVER_URL}" "${SERVER_JAR}" "${SERVER_SHA256}" ); then
   echo "warning: the embedded extension runtime is not downloadable, building without it" >&2
   rm -rf "${FRAMEWORKS_DIR}/OpenJDKRuntime.xcframework" "${RUNTIME_DIR}"
   exit 0

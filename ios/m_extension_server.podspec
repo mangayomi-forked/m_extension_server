@@ -7,7 +7,7 @@ Runs M-Extension-Server in-process on iOS using a lazily loaded, interpreter-onl
 OpenJDK framework. Android remains backed by the embedded Dalvik bridge and
 desktop platforms launch a caller-supplied Java executable.
                        DESC
-  s.homepage         = 'https://github.com/kodjodevf/m_extension_server'
+  s.homepage         = 'https://github.com/mangayomi-forked/m_extension_server'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'kodjodevf' => 'kodjodevf@users.noreply.github.com' }
   s.source           = { :path => '.' }

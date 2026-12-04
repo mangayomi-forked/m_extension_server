@@ -12,8 +12,8 @@ SERVER_JAR="${CACHE_DIR}/MExtensionServer-ios.jar"
 OPENJDK_ZIP="${CACHE_DIR}/OpenJDK.xcframework.zip"
 JAVA_BUNDLE_ZIP="${CACHE_DIR}/java_bundle-device.zip"
 
-SERVER_URL="https://github.com/kodjodevf/M-Extension-Server/releases/download/ios-runtime-v11/MExtensionServer-ios.jar"
-SERVER_SHA256="45fd42052750e70663e19ad45669c9cd591df8c89acfcda9a0b15ddd07df57da"
+SERVER_URL="https://github.com/1Selxo/M-Extension-Server/releases/download/ios-runtime-v11/MExtensionServer-ios.jar"
+SERVER_SHA256="d9b38ad454556545f8ab1f32e0d5c3bb8bb7f262560efe741ff82bc0e7452a3d"
 OPENJDK_URL="https://github.com/1Selxo/Mangatan/releases/download/embedded-openjdk-ios13-v16/OpenJDK.xcframework.zip"
 OPENJDK_SHA256="f21681caae40e508647e7f18c9082f27fa9aa67ee7f1376725eae528fa2d38cb"
 JAVA_BUNDLE_URL="https://github.com/1Selxo/Mangatan/releases/download/embedded-openjdk-ios13-v16/java_bundle-device.zip"
@@ -47,10 +47,9 @@ download_verified() {
   mv "${temporary}" "${destination}"
 }
 
-# The pinned jar was published by an account that no longer exists. Without it
-# there is no embedded runtime to build, and the pod still compiles: the bridge
-# loads the framework at run time and reports it missing. Building without the
-# runtime beats failing the whole iOS build over a download nobody can fix.
+# Without the runtime there is nothing to embed, and the pod still compiles: the
+# bridge loads the framework at run time and reports it missing. Building without
+# the runtime beats failing the whole iOS build over a download.
 # download_verified ends in exit 1, so it runs in a subshell for this test to fail.
 if ! ( download_verified "${SERVER_URL}" "${SERVER_JAR}" "${SERVER_SHA256}" ); then
   echo "warning: the embedded extension runtime is not downloadable, building without it" >&2

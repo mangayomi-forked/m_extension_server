@@ -1158,7 +1158,7 @@ object MihonInvoker {
                     prefMap.containsKey("listPreference") -> {
                         val list = prefMap["listPreference"] as? Map<*, *>
                         val valueIndex = list?.get("valueIndex") as? Int
-                        val entryValues = list?.get("entryValues") as? List<String>
+                        val entryValues = (list?.get("entryValues") as? List<*>)?.filterIsInstance<String>()
                         if (valueIndex != null && entryValues != null && valueIndex in entryValues.indices) {
                             putString(key, entryValues[valueIndex])
                         }
@@ -1166,7 +1166,7 @@ object MihonInvoker {
 
                     prefMap.containsKey("multiSelectListPreference") -> {
                         val multiList = prefMap["multiSelectListPreference"] as? Map<*, *>
-                        val values = multiList?.get("values") as? List<String>
+                        val values = (multiList?.get("values") as? List<*>)?.filterIsInstance<String>()
                         if (values != null) {
                             putStringSet(key, values.toSet())
                         }
@@ -1219,11 +1219,10 @@ object MihonInvoker {
                         filter
                     }
                     is Filter.Group<*> -> {
-                        val groupFilter = filter as Filter.Group<Filter<*>>
-                        val jGroup = jFilters.find { it.name == groupFilter.name }
+                        val jGroup = jFilters.find { it.name == filter.name }
                         if (jGroup != null) {
                             val subJFilters = jGroup.stateList
-                            for (state in groupFilter.state) {
+                            for (state in filter.state.filterIsInstance<Filter<*>>()) {
                                 val jSubFilter = subJFilters?.find { it.name == state.name }
                                 val dataGroup = jSubFilter
                                 if (dataGroup == null) {
@@ -1276,7 +1275,7 @@ object MihonInvoker {
                     is AnimeFilter.Select<*> -> {
                         val jFilter = jFilters.find { it.name == filter.name }
                         if (jFilter != null) {
-                            val state = jFilter.stateInt as? Int
+                            val state = jFilter.stateInt
                             if (state != null) {
                                 filter.state = state
                             }
@@ -1297,7 +1296,7 @@ object MihonInvoker {
                     is AnimeFilter.TriState -> {
                         val jFilter = jFilters.find { it.name == filter.name }
                         if (jFilter != null && jFilter.stateInt is Int) {
-                            filter.state = jFilter.stateInt as Int
+                            filter.state = jFilter.stateInt
                         }
                         filter
                     }
@@ -1309,11 +1308,10 @@ object MihonInvoker {
                         filter
                     }
                     is AnimeFilter.Group<*> -> {
-                        val groupFilter = filter as AnimeFilter.Group<AnimeFilter<*>>
-                        val jGroup = jFilters.find { it.name == groupFilter.name }
+                        val jGroup = jFilters.find { it.name == filter.name }
                         if (jGroup != null) {
                             val subJFilters = jGroup.stateList
-                            for (state in groupFilter.state) {
+                            for (state in filter.state.filterIsInstance<AnimeFilter<*>>()) {
                                 val jSubFilter = subJFilters?.find { it.name == state.name }
                                 val dataGroup = jSubFilter
                                 if (dataGroup == null) {

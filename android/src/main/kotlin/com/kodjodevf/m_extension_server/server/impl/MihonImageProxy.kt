@@ -235,7 +235,7 @@ internal object MihonImageProxy {
                     .build()
             source.client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return@use null
-                val body = response.body ?: return@use null
+                val body = response.body
                 val contentType = body.contentType()?.toString() ?: "application/octet-stream"
                 if (!contentType.startsWith("image/")) return@use null
                 ImageData(

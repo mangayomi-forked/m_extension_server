@@ -20,22 +20,27 @@ class LocalSource(
     override val lang = ""
     override val supportsLatest = true
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getMangaDetails"))
     override fun fetchMangaDetails(manga: SManga): Observable<SManga> {
         TODO("Not yet implemented")
     }
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getChapterList"))
     override fun fetchChapterList(manga: SManga): Observable<List<SChapter>> {
         TODO("Not yet implemented")
     }
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getPageList"))
     override fun fetchPageList(chapter: SChapter): Observable<List<Page>> {
         TODO("Not yet implemented")
     }
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getPopularManga"))
     override fun fetchPopularManga(page: Int): Observable<MangasPage> {
         TODO("Not yet implemented")
     }
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getSearchManga"))
     override fun fetchSearchManga(
         page: Int,
         query: String,
@@ -44,6 +49,7 @@ class LocalSource(
         TODO("Not yet implemented")
     }
 
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getLatestUpdates"))
     override fun fetchLatestUpdates(page: Int): Observable<MangasPage> {
         TODO("Not yet implemented")
     }

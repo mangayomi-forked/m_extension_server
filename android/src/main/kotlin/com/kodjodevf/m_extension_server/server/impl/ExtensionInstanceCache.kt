@@ -79,7 +79,7 @@ internal class ExtensionInstanceCache<T>(
                     if (failure == null) {
                         failure = error
                     } else {
-                        failure?.addSuppressed(error)
+                        failure.addSuppressed(error)
                     }
                 }
             }

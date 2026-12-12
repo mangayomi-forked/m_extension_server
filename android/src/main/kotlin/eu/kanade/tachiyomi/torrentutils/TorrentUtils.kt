@@ -24,7 +24,7 @@ object TorrentUtils {
         } else {
             val response = network.client.newCall(GET(url)).awaitSuccess()
             response.use { resp ->
-                val body = resp.body ?: throw DeadTorrentException("Empty torrent response body")
+                val body = resp.body
                 val torrent = TorrentHelpers.parseTorrentDetailsFromTorrentFileContent(body.byteStream())
                 TorrentInfo(
                     title = title.ifBlank { torrent.title },

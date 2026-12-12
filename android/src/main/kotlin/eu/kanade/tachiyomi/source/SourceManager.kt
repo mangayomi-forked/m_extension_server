@@ -56,10 +56,13 @@ open class SourceManager(
         override val name: String
             get() = id.toString()
 
+        @Deprecated("Use the non-RxJava API instead", ReplaceWith("getMangaDetails"))
         override fun fetchMangaDetails(manga: SManga): Observable<SManga> = Observable.error(getSourceNotInstalledException())
 
+        @Deprecated("Use the non-RxJava API instead", ReplaceWith("getChapterList"))
         override fun fetchChapterList(manga: SManga): Observable<List<SChapter>> = Observable.error(getSourceNotInstalledException())
 
+        @Deprecated("Use the non-RxJava API instead", ReplaceWith("getPageList"))
         override fun fetchPageList(chapter: SChapter): Observable<List<Page>> = Observable.error(getSourceNotInstalledException())
 
         override fun toString(): String = name

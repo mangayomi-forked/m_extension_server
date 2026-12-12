@@ -111,7 +111,7 @@ object MExtensionServerLoader {
                 ?: metaData.getString(ANIME_PACKAGE_X + METADATA_SOURCE_CLASS_SUFFIX)
 
         if (metaSourceClass == null) {
-            Log.e(TAG, "No source class found in metadata: ${metaData.keySet().map { "$it=${metaData.get(it)}" }}")
+            Log.e(TAG, "No source class found in metadata: $metaData")
             throw IllegalArgumentException("No source class found in extension metadata")
         }
 

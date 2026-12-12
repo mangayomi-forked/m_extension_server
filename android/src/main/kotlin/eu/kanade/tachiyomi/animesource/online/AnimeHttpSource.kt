@@ -102,6 +102,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     override fun toString() = "$name (${lang.uppercase()})"
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getPopularAnime"))
     override fun fetchPopularAnime(page: Int): Observable<AnimesPage> =
         client
             .newCall(popularAnimeRequest(page))
@@ -115,6 +116,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     protected open fun popularAnimeParse(response: Response): AnimesPage = throw UnsupportedOperationException()
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getSearchAnime"))
     override fun fetchSearchAnime(
         page: Int,
         query: String,
@@ -139,6 +141,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     protected open fun searchAnimeParse(response: Response): AnimesPage = throw UnsupportedOperationException()
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getLatestUpdates"))
     override fun fetchLatestUpdates(page: Int): Observable<AnimesPage> =
         client
             .newCall(latestUpdatesRequest(page))
@@ -155,6 +158,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     override suspend fun getAnimeDetails(anime: SAnime): SAnime = fetchAnimeDetails(anime).awaitSingle()
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getAnimeEpisodeUpdate"))
     override fun fetchAnimeDetails(anime: SAnime): Observable<SAnime> =
         client
             .newCall(animeDetailsRequest(anime))
@@ -171,6 +175,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     override suspend fun getEpisodeList(anime: SAnime): List<SEpisode> = fetchEpisodeList(anime).awaitSingle()
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getEpisodeList"))
     override fun fetchEpisodeList(anime: SAnime): Observable<List<SEpisode>> =
         client
             .newCall(episodeListRequest(anime))
@@ -244,6 +249,7 @@ abstract class AnimeHttpSource : AnimeCatalogueSource {
     }
 
     @Suppress("DEPRECATION")
+    @Deprecated("Use the non-RxJava API instead", ReplaceWith("getVideoList"))
     override fun fetchVideoList(episode: SEpisode): Observable<List<Video>> =
         client
             .newCall(videoListRequest(episode))

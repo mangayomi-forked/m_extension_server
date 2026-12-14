@@ -23,7 +23,7 @@ the background and resumes when the app becomes active.
 ## The server is the engine project
 
 The server this plugin starts is a separate project, the engine:
-<https://github.com/mangayomi-forked/tsundoku-engine>.
+<https://github.com/mangayomi-forked/M-Extension-Server>.
 
 The engine owns its builds, its runtime bundles and its releases. A bundle is one
 archive per desktop platform holding a Java 21 runtime and the engine jar; the

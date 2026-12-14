@@ -1,3 +1,14 @@
+## Unreleased
+
+#### Changed
+
+* The documentation now states what the plugin is: it starts and stops the
+  engine server, and the runtime bundles come from the engine repository's
+  releases (`mangayomi-forked/tsundoku-engine`). A release of this repository is
+  a plugin version only and publishes no server bundle.
+* Removed the release `v1.0.8` and its tag: the engine it bundled predates
+  extension library 1.6 and cannot load current Mihon extensions.
+
 ## 0.0.2
 
 * **Windows / Linux / macOS**: added support for starting and stopping the

@@ -1,6 +1,7 @@
 # Embedded Mihon runtime notices
 
-Mangatan's optional embedded Mihon-extension runtime contains:
+The embedded Mihon extension runtime this plugin prepares, downloaded from the
+pinned release named in `ios/PrepareEmbeddedRuntime.sh`, contains:
 
 - OpenJDK Mobile and the OpenJDK class library, distributed under GPLv2 with
   the Classpath Exception. Source and license texts are available from

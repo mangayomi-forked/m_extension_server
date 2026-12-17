@@ -9,8 +9,8 @@ description: "Flutter plugin that starts and stops an HTTP extension server.
 version: 0.1.2
 
 environment:
-  sdk: ^3.9.2
-  flutter: ">=3.3.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
